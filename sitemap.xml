@@ -4,7 +4,7 @@
   <!-- ===== Main Crennect site ===== -->
   <url>
     <loc>https://www.crennect.com/</loc>
-    <lastmod>2026-02-01</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.crennect.com/about</loc>
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://www.crennect.com/services</loc>
-    <lastmod>2026-06-05</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://www.crennect.com/contact</loc>
@@ -65,6 +65,28 @@
   <url>
     <loc>https://www.crennect.com/prasad-dani</loc>
     <lastmod>2026-06-05</lastmod>
+  </url>
+
+  <!-- ===== Articles & Blogs ===== -->
+  <url>
+    <loc>https://www.crennect.com/articles-and-blogs</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.crennect.com/articles-and-blogs/mens-grooming-india-skin-next-wave</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.crennect.com/articles-and-blogs/the-60-percent-rule-of-social-media</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.crennect.com/articles-and-blogs/the-thinking-behind-great-brands</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.crennect.com/articles-and-blogs/8-things-large-businesses-do-well-small-businesses-dont</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
 
   <!-- ===== Breaking Brands (subsite at /breakingbrands/) ===== -->
