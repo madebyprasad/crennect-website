@@ -41,7 +41,7 @@
 /* cursor tag that follows the mouse over cards */
 .cursor-tag{
   position:fixed;z-index:500;pointer-events:none;
-  font-family:'Jersey 20',cursive;font-size:16px;letter-spacing:.02em;
+  font-family:'Jersey 20',sans-serif;font-size:16px;letter-spacing:.02em;
   color:#fff;background:var(--red);padding:7px 16px;border-radius:999px;
   transform:translate(16px,18px);opacity:0;transition:opacity .18s ease;
   box-shadow:0 4px 14px rgba(0,0,0,.35);white-space:nowrap;
@@ -50,7 +50,7 @@
 /* layered headline (from the original Breaking Brands concept) */
 .future-title{
   position:relative;display:inline-block;
-  font-family:'Jersey 20',cursive;font-weight:400;
+  font-family:'Jersey 20',sans-serif;font-weight:400;
   font-size:clamp(40px,5.5vw,72px);line-height:1.05;letter-spacing:0;
 }
 .future-title span{white-space:nowrap}
@@ -61,7 +61,7 @@
 /* step-inside button: small white outline */
 .btn-step{
   display:inline-block;background:transparent;color:#fff;
-  font-family:'Jersey 20',cursive;font-weight:400;font-size:18px;
+  font-family:'Jersey 20',sans-serif;font-weight:400;font-size:18px;
   padding:9px 30px;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);
   text-decoration:none;cursor:pointer;
   transition:background .2s ease,color .2s ease,transform .15s ease;

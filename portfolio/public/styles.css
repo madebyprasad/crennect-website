@@ -76,7 +76,7 @@ a:hover {
   
   /* PIXEL FONT */
   .font-pixel {
-    font-family: 'Jersey 20', cursive;
+    font-family: 'Jersey 20', sans-serif;
     font-weight: 400;
     
   }
@@ -1309,7 +1309,7 @@ body {
 }
 
 .footer-explore .explore-overlay span {
-    font-family: 'Jersey 20', cursive;   /* OR Playfair / Jersey */
+    font-family: 'Jersey 20', sans-serif;   /* OR Playfair / Jersey */
     font-weight: 600;
     font-size: 50px;                    /* tweak */
     letter-spacing: 0.2px;
@@ -3056,7 +3056,7 @@ ________________________________________________________________________________
 
 .about-us-heading-left,
 .about-us-heading-right {
-    font-family: 'Jersey 20', cursive;
+    font-family: 'Jersey 20', sans-serif;
     font-size: clamp(80px, 12vw, 180px);
     font-weight: 400;
     color: #1edf50;
@@ -3102,7 +3102,7 @@ ________________________________________________________________________________
 
 /* Clickable items */
 .about-us-clickable-item {
-    font-family: 'Jersey 20', cursive;
+    font-family: 'Jersey 20', sans-serif;
     font-size: clamp(18px, 2.5vw, 28px);
     font-weight: 400;
     color: #ffffff;
@@ -3146,7 +3146,7 @@ ________________________________________________________________________________
 }
 
 .about-us-description p {
-    font-family: 'Jersey 20', cursive;
+    font-family: 'Jersey 20', sans-serif;
     font-size: clamp(16px, 2vw, 22px);
     font-weight: 400;
     color: #888;

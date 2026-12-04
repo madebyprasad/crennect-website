@@ -164,6 +164,7 @@
 
 
 
+    <script>document.documentElement.classList.add('js-reveal');setTimeout(function(){document.documentElement.classList.remove('js-reveal');},3000);</script>
     <link rel="stylesheet" href="styles.css">
 
 
@@ -260,6 +261,64 @@
                 <span class="hero-line font-curvy">Brand</span><br>
                 <span class="hero-line font-pixel">The Obvious Choice</span>
               </h1>
+            <script>
+            /* Hero headline reveal: starts as a soft ghost on first paint; each line waits only for its own font; restores the original headline at the end */
+            (function () {
+              var S = { duration: 2000, gap: 150, blur: 14, ghost: 0.25, holdAt: 300, maxWait: 1500 };
+              var root = document.documentElement;
+              var title = document.querySelector('.hero-title');
+              function show() { root.classList.remove('js-reveal'); }
+              if (!title || !title.animate || !document.fonts || !window.Promise ||
+                  window.matchMedia('(prefers-reduced-motion: reduce)').matches) { show(); return; }
+              function fontOf(line) {
+                if (line.classList.contains('font-pixel')) return '1em "Jersey 20"';
+                if (line.classList.contains('font-curvy')) return 'italic 700 1em "Playfair Display"';
+                return '800 1em "Inter"';
+              }
+              var lines = title.querySelectorAll('.hero-line'), saved = [], words = [];
+              for (var n = 0; n < lines.length; n++) {
+                saved.push(lines[n].innerHTML);
+                var parts = lines[n].textContent.trim().split(/\s+/);
+                lines[n].textContent = '';
+                for (var p = 0; p < parts.length; p++) {
+                  if (p) lines[n].appendChild(document.createTextNode(' '));
+                  var s = document.createElement('span');
+                  s.className = 'hero-word';
+                  s.textContent = parts[p];
+                  lines[n].appendChild(s);
+                  words.push({ el: s, font: fontOf(lines[n]) });
+                }
+              }
+              var g = S.ghost, b = S.blur, ready = {}, anims = [];
+              function fr(o) { return g + (1 - g) * o; }
+              words.forEach(function (w, i) {
+                w.anim = w.el.animate([
+                  { opacity: g,       filter: 'blur(' + b + 'px)',       transform: 'translateY(14px)' },
+                  { opacity: fr(.15), filter: 'blur(' + b * .75 + 'px)', transform: 'translateY(11px)', offset: .2 },
+                  { opacity: fr(.45), filter: 'blur(' + b * .4 + 'px)',  transform: 'translateY(6px)',  offset: .45 },
+                  { opacity: fr(.85), filter: 'blur(' + b * .12 + 'px)', transform: 'translateY(2px)',  offset: .72 },
+                  { opacity: 1,       filter: 'blur(0px)',               transform: 'translateY(0)' }
+                ], { duration: S.duration, delay: i * S.gap, easing: 'cubic-bezier(.25,.1,.25,1)', fill: 'backwards' });
+                anims.push(w.anim);
+              });
+              show();
+              function release(font) {
+                ready[font] = true;
+                words.forEach(function (w) { if ((font === '*' || w.font === font) && w.held) { w.held = false; w.anim.play(); } });
+              }
+              words.forEach(function (w, i) {
+                setTimeout(function () {
+                  if (!ready[w.font] && !ready['*']) { w.held = true; w.anim.pause(); }
+                }, S.holdAt + i * S.gap);
+              });
+              words.map(function (w) { return w.font; }).filter(function (f, i, a) { return a.indexOf(f) === i; })
+                .forEach(function (f) { document.fonts.load(f).then(function () { release(f); }, function () { release(f); }); });
+              setTimeout(function () { release('*'); }, S.maxWait);
+              Promise.all(anims.map(function (a) { return a.finished; })).then(function () {
+                for (var n = 0; n < lines.length; n++) lines[n].innerHTML = saved[n];
+              }).catch(function () {});
+            })();
+            </script>
             <p class="hero-subtitle"> We help new-age, high-aspiration brands grow <br>through creativity, clarity, and modern capabilities.</p>
         
              <!-- Hero logos -->

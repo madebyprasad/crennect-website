@@ -22,7 +22,7 @@ module.exports = {
       fontFamily: {
         primary: ['Inter', 'sans-serif'],
         display: ['Playfair Display', 'serif'],
-        pixel: ['Jersey 20', 'cursive'],
+        pixel: ['Jersey 20', 'sans-serif'],
       },
       maxWidth: {
         container: '1400px',
